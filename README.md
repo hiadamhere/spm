@@ -1,13 +1,13 @@
 # 📦 spm — Skill and Plugin Manager
 
-**spm** is a package manager for AI agent *skills*. It installs reusable skills from Git-based catalogs into every coding agent on your machine — one `spm install`, and the skill lands wherever your agents look for it:
+**spm** is a package manager for AI agent *skills*. Find skills in Git catalogs, install them into the coding agents you choose, and update them when their sources change.
 
 spm follows the open agent-skills conventions, so one install reaches every agent that reads them: the
 skill is copied once to the shared **`.agents/skills/<skill>/`** folder (project) or
 **`~/.agents/skills/<skill>/`** (global), which every agent following that convention reads directly, and
 every other selected agent gets a **link** to that copy (a junction on Windows, no admin needed; a full copy
-if linking fails, or always with `--copy`). The full agent list with keys and folders is in
-[docs/agents.md](docs/agents.md); `spm agents` prints it with what is detected on your machine.
+if linking fails, or always with `--copy`). The full agent list with keys and folders is in the
+[agent directory](https://github.com/hiadamhere/spm/blob/main/docs/agents.md). Run `spm agents` to see which agents are detected on your machine.
 
 By default a skill installs to the shared `.agents/skills/` copy plus **every agent detected on your
 machine** — use the interactive checklist or the `--agents` flag to pick a different set. See
@@ -20,7 +20,7 @@ same set, with your catalog taking priority over the public index. See
 
 ## Install
 
-**npm** — no .NET required:
+**npm** ships native binaries for Windows x64, Linux x64, and macOS on Intel and Apple silicon. No .NET installation is required.
 
 ```bash
 npm install -g @hiadamhere/spm
@@ -28,20 +28,20 @@ npm install -g @hiadamhere/spm
 npx @hiadamhere/spm --help
 ```
 
-**Homebrew** (macOS / Linux):
+**Homebrew** (macOS on Intel or Apple silicon, and Linux x64):
 
 ```bash
 brew install hiadamhere/spm/spm
 ```
 
-**Scoop** (Windows):
+**Scoop** (Windows x64):
 
 ```bash
 scoop bucket add spm https://github.com/hiadamhere/scoop-spm
 scoop install spm
 ```
 
-**winget** (Windows):
+**winget** (Windows x64):
 
 ```powershell
 winget install hiadamhere.spm
@@ -50,13 +50,14 @@ winget install hiadamhere.spm
 **Standalone binary** — download the self-contained executable for your platform from the
 [latest release](https://github.com/hiadamhere/spm/releases/latest) (also no .NET required).
 
-**.NET tool** — for .NET users (requires the [.NET 10 SDK or runtime](https://dotnet.microsoft.com/download)):
+**.NET tool** — install from [NuGet](https://www.nuget.org/packages/spm) with the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0):
 
 ```bash
 dotnet tool install -g spm
 ```
 
 Verify any of them with `spm --help`, or run `spm` with no arguments for an interactive REPL.
+See the [release notes](https://github.com/hiadamhere/spm/releases) for changes and upgrade instructions.
 
 ## Two ways to get skills
 
@@ -109,7 +110,7 @@ directly in a project. An agent can still need its own global folder. You choose
   pre-checked (Claude Code when nothing is detected), and your last choice is remembered (space to toggle,
   enter to confirm).
 - **Non-interactively / in scripts**, pass `--agents` with comma-separated keys (see `spm agents` or
-  [docs/agents.md](docs/agents.md)):
+  the [agent directory](https://github.com/hiadamhere/spm/blob/main/docs/agents.md)):
 
   ```bash
   spm install pdf --agents claude-code,windsurf   # these two, plus the shared .agents/skills copy
@@ -262,12 +263,12 @@ folder with edited content is never replaced automatically.
 
 spm ships an MCP stdio server so agents can find and install skills without leaving the conversation. Start it with `spm mcp serve` and point your MCP client at it — spm exposes its commands as tools: `search` (find a skill by intent), `list`, `info`, `install`, and the `catalog_*` family. So instead of you wiring up a skill by hand, the agent can search a catalog and install the right one itself.
 
-Read-only tools (`list`, `catalog list`, `search`, `info`, `agents`, `doctor`) are annotated as safe; destructive ones (`uninstall`, `catalog remove`, `cleanup`) carry MCP destructive hints, so agents ask before running them.
+The server marks read-only tools such as `list` and `search`, and marks destructive tools such as `uninstall`, `catalog_remove`, and `cleanup`. Your MCP client decides when to ask for confirmation.
 
 ## Known limitations
 
 - A skill's install state is tracked once per skill name, not per project — installing the same skill into several projects tracks only the most recent project path.
-- Agents are linked to the shared copy, so a skill deployed into a project must stay inside that project's `.agents/skills/` folder — moving or deleting it breaks the links (`spm update` repairs them).
+- Keep the shared copy in the project's `.agents/skills/` folder. Moving or deleting it breaks agent links. Run `spm doctor` to inspect the deployment. If `spm update` reports the skill as lost, use `spm resurrect` to restore it.
 - Upgrading from spm 0.3: the old per-agent rule files (Cursor `.mdc`, Cline rules, Aider `read:` entries, Copilot instructions) and folders are removed by the next `spm update` or `spm uninstall` of that skill. Aider is no longer a deploy target: it has no skills folder to deploy into.
 - When upgrading from 0.4.0, run `spm update` to migrate existing installs to the current agent folders.
   spm keeps older copies that differ from the catalog and prints their paths for review.
@@ -278,4 +279,4 @@ Read-only tools (`list`, `catalog list`, `search`, `info`, `agents`, `doctor`) a
 
 ## License
 
-[MIT](LICENSE)
+spm uses the [MIT license](https://github.com/hiadamhere/spm/blob/main/LICENSE). The website fonts use the SIL Open Font License. See the notices for [DM Sans](https://github.com/hiadamhere/spm/blob/main/docs/assets/fonts/OFL-DM-Sans.txt) and [DM Serif Display](https://github.com/hiadamhere/spm/blob/main/docs/assets/fonts/OFL-DM-Serif-Display.txt).

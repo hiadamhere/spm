@@ -5,10 +5,10 @@ description: Use spm (Skill and Plugin Manager) to find, install, update, and ti
 
 # spm — Skill and Plugin Manager
 
-spm installs reusable **skills** (a folder with a `SKILL.md` and optional `references/`) from Git-based
-**catalogs** into every coding agent on the machine. It follows the open agent-skills conventions: one
-shared copy in `.agents/skills/<skill>/` (project) or `~/.agents/skills/<skill>/` (global), plus a link from
-each other agent's own skills folder to that copy. `spm agents` lists every
+spm installs reusable **skills** from Git **catalogs** into the coding agents you select.
+Each skill has a `SKILL.md` and can include references, scripts, and other files. spm keeps one shared
+copy in `.agents/skills/<skill>/` (project) or `~/.agents/skills/<skill>/` (global). It links other
+selected agents to that copy, or copies the files when linking fails or you pass `--copy`. `spm agents` lists every
 supported agent with its key, folders, and whether it is detected on this machine — use it instead of
 remembering names.
 
@@ -25,7 +25,7 @@ Full detail lives in `references/`: [commands](references/commands.md) (every co
 - The user mentions skills, catalogs, `SKILL.md`, `.agents/skills`, or spm itself.
 - Skills stopped working, folders look stale, or the user asks to clean up: `spm doctor`.
 
-Do not use spm to install arbitrary code. A skill is instructions and reference files, never executables.
+Review the skill's instructions and any bundled scripts before running them.
 
 ## MCP or command line?
 
