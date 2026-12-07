@@ -85,7 +85,7 @@
     <table>
       <thead><tr><th>Where the skill lands</th><th>Project scope</th><th>Global scope</th></tr></thead>
       <tbody>
-        <tr><td><strong>Shared copy</strong> — read directly by every agent that follows the <code>.agents/skills</code> convention</td><td><code>.agents/skills/</code></td><td><code>~/.agents/skills/</code></td></tr>
+        <tr><td><strong>Shared copy</strong> — read directly by agents that use it in the selected scope</td><td><code>.agents/skills/</code></td><td><code>~/.agents/skills/</code></td></tr>
         <tr><td><strong>Every other selected agent</strong> — a link to the shared copy (junction on Windows, no admin; a copy if linking fails)</td><td>the agent's own <code>skills/</code> folder in the project</td><td>the agent's own user-level <code>skills/</code> folder</td></tr>
       </tbody>
     </table>

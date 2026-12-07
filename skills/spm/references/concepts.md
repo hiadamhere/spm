@@ -47,8 +47,8 @@ importing to see exactly what you subscribed to.
 
 1. The skill folder is copied once to the **canonical** location: `.agents/skills/<skill>/` (project) or
    `~/.agents/skills/<skill>/` (global).
-2. **Universal agents** — every agent whose project folder is `.agents/skills` (`spm agents` marks them
-   `*`) — read the canonical copy directly. Nothing else is written for them.
+2. Agents marked `*` by `spm agents` read the **project** copy directly. At global scope spm creates
+   a link for any selected agent that needs its own user-level folder.
 3. Every **other** selected agent gets a **directory link** from its own skills folder to the canonical
    copy: a symlink, or a junction on Windows (no admin rights). If linking fails the folder is copied
    instead; `--copy` copies everywhere.
@@ -86,7 +86,8 @@ keys `claude`, `gemini`, `copilot`, `hermes` are accepted as aliases. `spm agent
 
 `~/.spm/` (or `$SPM_HOME`): `config.json` (catalogs, installed skills with catalog/source/version/scope/
 project path/agents/mode, last sync time, prompt preferences), `catalogs/<name>/` clones, and
-`quarantine/`. `spm catalog root <path>` moves only the clones.
+`quarantine/`. `spm catalog root <path>` sets the location for future catalog syncs. Existing clones
+stay in place, and each catalog with an explicit local path keeps using that path.
 
 ## Interactive-launch courtesy
 
