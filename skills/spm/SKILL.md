@@ -64,7 +64,8 @@ If `search` finds nothing, the user may have no catalogs: `spm catalog list`. Of
 - **Ask before global installs, uninstalls, catalog removals, and `cleanup --apply`.** Read-only commands
   (`search`, `list`, `info`, `agents`, `doctor`, `catalog list`) need no confirmation.
 - **Non-interactive.** In scripts and MCP, spm never prompts: inside a project it defaults to project
-  scope (or pre-answer with `--answer:scope=0|1|2`), agents default to the detected ones, and `spm update`
+  scope (set `--answer:scope=<n>` in the CLI or `answer.scope` in MCP to 0 for project, 1 for global or
+  2 for both), agents default to the detected ones, and `spm update`
   / `spm uninstall` with no name act on all / refuse. Pass flags instead of relying on prompts.
 - **After installing**, tell the user which agents received it and where (spm prints each path). A newly
   installed skill is available to the agent on its next turn or session, depending on the agent.

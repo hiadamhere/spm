@@ -47,7 +47,7 @@ Flags:
 | `--copy` | Copy the skill into every agent folder instead of linking to the shared copy. |
 | `--skills a,b` | With `org/repo`: which skills to install, skipping the picker. |
 | `--catalog <name>` | Resolve the skill from this catalog only (used by `update` to pin the source). |
-| `--answer:scope=0|1|2` | Pre-answer the scope question for non-interactive runs: 0 project, 1 global, 2 all. |
+| `--answer:scope=<n>` | Choose the scope inside a project. Use 0 for project, 1 for global or 2 for both. The MCP `install` tool accepts the same integer in `answer.scope`. Explicit scope flags take precedence. |
 
 Behaviour:
 
@@ -57,7 +57,8 @@ Behaviour:
 - **Agent question.** A terminal shows the agents that need their own folder, detected ones pre-checked
   (Claude Code if none), last choice remembered; non-interactive runs use the **detected** agents.
 - **What is written.** The skill folder is copied once to `.agents/skills/<skill>/` (or `~/.agents/skills/`),
-  which the "universal" agents read directly (`spm agents` marks them `*`). Each other selected agent gets a directory link to that copy (symlink;
+  which agents following that convention read directly. A `*` in `spm agents` applies to project scope.
+  Each selected agent that needs its own folder gets a directory link to that copy (symlink;
   junction on Windows, no admin rights; a full copy if linking fails). At project scope a non-universal
   agent is linked only if its root folder (e.g. `.windsurf/`) already exists in the project — Claude Code
   is always linked — so a repo is never littered with agent folders.
@@ -70,7 +71,10 @@ the scope, agents, and project directory it was installed with — from any work
 name: a terminal shows a multi-select of installed skills; non-interactive runs update all of them. Update
 refreshes only deployments that still exist; if every file is gone the skill is marked **lost** (see
 `resurrect`). Skills deployed by spm ≤ 0.3 are migrated to the shared-copy layout and their old rule files
-removed, even when the source is unchanged.
+removed, even when the source is unchanged. For 0.4.0 installs, updated registry paths also trigger a
+migration. Older copies that differ from the catalog are kept and their paths are printed for review.
+If a source check or redeployment fails, a batch continues with the remaining skills and lists the failed
+names before exiting with a nonzero status. Retry a named skill after restoring access or fixing its path.
 
 ### `spm resurrect`
 Lists skills marked lost (files deleted by hand). On a terminal, pick which to **restore** (reinstall where
@@ -104,14 +108,15 @@ Configured catalogs with URL, priority, and sync status.
 Drop a catalog and delete its clone (unless it was `--local`). Installed skills stay installed.
 
 ### `spm catalog root [<path>|default]`
-Show, or set, where catalog clones are stored (default `~/.spm/catalogs/`). `SPM_HOME` relocates all of
-spm's data instead.
+Show or set where catalog clones are stored (default `~/.spm/catalogs/`). Open REPL and MCP sessions use
+the setting on their next command. Run `spm catalog sync` to populate the new location. Existing clones
+stay in place, and catalogs with an explicit `--local` path continue to use it. `SPM_HOME` relocates all spm data.
 
 ## Health
 
 ### `spm doctor [--all] [--untracked]` — read-only
 Diagnoses every tracked skill per scope — healthy, **lost**, **partial** (an agent folder missing),
-**broken link**, **0.3 layout** (run `spm update <skill>`), **copy, not link**, **content differs**,
+**broken link**, **old layout** (run `spm update <skill>`), **copy, not link**, **content differs**,
 **project gone** — and inventories spm's folders: untracked skill folders (counted by default, listed with
 `--untracked`), `.spm-stage-*` leftovers, stale catalog clones, forgotten temp clones, unsynced catalogs.
 `--all` also lists healthy deployments. Each row names the command that fixes it.
@@ -146,6 +151,7 @@ Run spm as an MCP stdio server for an agent host. See [mcp.md](mcp.md). Do not r
 
 ## Exit status and output
 
-Human output is Spectre-rendered text; `--output:json` requests machine output. Non-zero exit codes and
-single-value JSON for every command are being completed (spm 0.4.x); until then parse the printed lines
-and treat `Error:` / `✘` as failure.
+When the command-line parser rejects a command or argument, spm exits with status 1. A command run with
+an unsupported `--output` format sends the format error to standard error. Human output uses Spectre-rendered text.
+Use `--output:json` for machine output. Some command handlers still print an error and return success,
+and human-readable text can accompany JSON. Check the output for `Error:` or `✘` when scripting those commands.

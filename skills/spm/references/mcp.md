@@ -13,17 +13,18 @@ search, inspect, and install skills without a shell.
   (`uninstall`, `catalog_remove`, `cleanup`, `resurrect`) carry MCP destructive hints so the host asks first.
 - The task is inside a conversation, not a script.
 
-Prefer the **CLI** when spm tools are not available, when you need interactive pickers or fine control
-(`--agents`, `--copy`, `--answer:scope`), in scripts/CI, and for `cleanup --apply`. Do not start
+Prefer the **CLI** when spm tools are not available, when you need interactive pickers, in scripts/CI,
+and for `cleanup --apply`. Do not start
 `spm mcp serve` yourself — the host does. Do not mix MCP tools and CLI calls in one flow.
 
 ## Tool behaviour
 
 - Tool names are the command paths with spaces replaced by underscores. Arguments are the command's
   parameters and flags by name (`install` takes `skillName`, and optional `agents`, `project`, `global`,
-  `all`, `copy`, `skills`, `catalog`).
-- Nothing prompts under MCP. `install` inside a project defaults to project scope unless `project`/`global`/
-  `all` is set; agents default to the detected ones unless `agents` is given. `update` with no name updates
+  `all`, `copy`, `skills`, `catalog`, `answer.scope`).
+- Inside a project, `install` defaults to project scope. Set the integer `answer.scope` to 0 for project,
+  1 for global or 2 for both. An explicit `project`, `global` or `all` flag takes precedence.
+  Agents default to the detected ones unless `agents` is given. `update` with no name updates
   everything; `uninstall` needs a name.
 - Working directory is the host's process cwd; project scope resolves against it.
 - Terminal-only conveniences (`list <catalog>`, the no-argument `catalog import`, no-argument `uninstall`)

@@ -102,8 +102,8 @@ candidates, and installs the one you pick — via the CLI, or via spm's MCP tool
 
 ## Choosing which agents
 
-Every install writes the shared `.agents/skills/` copy, which the "universal" agents read as-is (`spm agents`
-marks them `*`). The remaining agents need their own folder, and you control which get one:
+Every install writes the shared `.agents/skills/` copy. In `spm agents`, a `*` marks agents that read it
+directly in a project. An agent can still need its own global folder. You choose which agents get links.
 
 - **On a terminal**, install shows a checklist of those agents — the ones detected on your machine are
   pre-checked (Claude Code when nothing is detected), and your last choice is remembered (space to toggle,
@@ -175,7 +175,7 @@ spm catalog root [<path>]   # where clones are stored (or set SPM_HOME)
 - **Priority** (lower wins) decides which catalog provides a skill when names collide.
 - **`--local <path>`** reuses a clone you already have (or clones there instead of the default root) — great for turning an existing checkout into a catalog. `catalog remove` never deletes a `--local` clone.
 - **Private repos** work through your existing git auth (SSH keys, credential manager).
-- **Clone location** defaults to `~/.spm/catalogs/`; move it per-catalog with `--local`, globally with `spm catalog root <path>`, or relocate everything with the `SPM_HOME` env var.
+- **Clone location** defaults to `~/.spm/catalogs/`. Use `spm catalog root <path>` to select a new root. Open sessions use it on their next command. Run `spm catalog sync` to populate it. Existing clones stay in place, and a catalog added with `--local` keeps its own path. `SPM_HOME` relocates all spm data.
 
 ### Catalog indexes (`catalog.json`)
 
@@ -215,7 +215,7 @@ scripts or CI, with redirected input, or as an MCP server.
 
 ## Scopes
 
-- Inside a project (a folder with `.git` or `package.json`), `spm install <skill>` deploys to **project-local** agent folders.
+- Inside a project (a folder with `.git` or `package.json`), `spm install <skill>` asks for a scope in a terminal and defaults to **project** in scripts. Set `--answer:scope=0` for project, `1` for global or `2` for both. The MCP `install` tool accepts the same integer in `answer.scope`.
 - Outside a project, it deploys **globally** for every detected agent.
 - `--project` forces project-only; `--global` forces global-only; `--all` does both.
 - To pick *which agents* receive the skill, see [Choosing which agents](#choosing-which-agents) above.
@@ -233,6 +233,8 @@ spm resurrect         # review skills whose files went missing
 
 An update **refreshes only the deployments that still exist**, reproducing the exact scope, agents, and project directory the skill was installed with — from anywhere. Skills installed straight from a repo (`install org/repo`) update by re-fetching their source; subscribed ones update by pulling the catalog.
 
+If a source is unavailable or a deployment fails, `spm update` continues with the other skills and exits with an error listing the ones to retry. Fix the reported cause and rerun `spm update <skill>`.
+
 If you've **manually deleted** a skill's files, update won't silently restore them — it marks the skill *lost* and leaves it alone. `spm resurrect` lists lost skills and lets you **restore** (reinstall where they were) or **forget** them. So: *update keeps things current; resurrect brings back what you removed.*
 
 ## Health check and cleanup
@@ -246,7 +248,7 @@ spm cleanup --apply   # do it (asks first on a terminal; --yes skips the questio
 ```
 
 `doctor` reports, per skill and scope: **lost** (nothing on disk), **partial** (an agent's folder is missing),
-**broken link**, **0.3 layout** (not yet migrated — `spm update <skill>` does it), **copy, not link** and
+**broken link**, **old layout** (not yet migrated — `spm update <skill>` does it), **copy, not link** and
 **content differs** (a real folder where a link was expected), plus **untracked** skill folders in your agents'
 directories, **staging leftovers** from interrupted installs, **stale catalog clones**, and forgotten temp clones.
 
@@ -267,6 +269,8 @@ Read-only tools (`list`, `catalog list`, `search`, `info`, `agents`, `doctor`) a
 - A skill's install state is tracked once per skill name, not per project — installing the same skill into several projects tracks only the most recent project path.
 - Agents are linked to the shared copy, so a skill deployed into a project must stay inside that project's `.agents/skills/` folder — moving or deleting it breaks the links (`spm update` repairs them).
 - Upgrading from spm 0.3: the old per-agent rule files (Cursor `.mdc`, Cline rules, Aider `read:` entries, Copilot instructions) and folders are removed by the next `spm update` or `spm uninstall` of that skill. Aider is no longer a deploy target: it has no skills folder to deploy into.
+- When upgrading from 0.4.0, run `spm update` to migrate existing installs to the current agent folders.
+  spm keeps older copies that differ from the catalog and prints their paths for review.
 
 ## Built with
 
