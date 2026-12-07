@@ -8,9 +8,9 @@ search, inspect, and install skills without a shell.
 - They are present in your tool list (server `spm`; tools such as `search`, `list`, `info`, `install`,
   `update`, `uninstall`, `agents`, `doctor`, `cleanup`, `catalog_list`, `catalog_add`, `catalog_import`,
   `catalog_sync`, `catalog_remove`, `catalog_root`, `resurrect`, `version`).
-- You want structured calls with safety annotations: read-only tools (`search`, `list`, `info`, `agents`,
-  `doctor`, `catalog_list`, `catalog_root`, `version`) run without confirmation; destructive ones
-  (`uninstall`, `catalog_remove`, `cleanup`, `resurrect`) carry MCP destructive hints so the host asks first.
+- The host can use MCP annotations to decide when to ask for confirmation. Tools such as `search`,
+  `list`, `info`, `doctor`, `catalog_list`, `catalog_root`, and `version` are marked read-only.
+  Tools such as `uninstall`, `catalog_remove`, `cleanup`, and `resurrect` carry destructive hints.
 - The task is inside a conversation, not a script.
 
 Prefer the **CLI** when spm tools are not available, when you need interactive pickers, in scripts/CI,

@@ -19,9 +19,9 @@
   } catch {}
 </script>
 <title>spm — Skill and Plugin Manager</title>
-<meta name="description" content="spm installs reusable AI-agent skills from Git catalogs into every coding agent on your machine, with one command. Teams publish a shared catalog so every developer installs the same skills." />
+<meta name="description" content="Find, install, and update AI agent skills from Git catalogs. Choose which coding agents receive them and share a catalog with your team." />
 <meta property="og:title" content="spm — Skill and Plugin Manager" />
-<meta property="og:description" content="Install an AI-agent skill once, and it lands wherever every coding agent on your machine looks for it — and share a team catalog so everyone works from the same set." />
+<meta property="og:description" content="Install skills into the coding agents you choose and share a Git catalog with your team." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://hiadamhere.github.io/spm/" />
 <link rel="canonical" href="https://hiadamhere.github.io/spm/" />
@@ -63,7 +63,7 @@
 <header class="hero">
   <div class="wrap">
     <h1>spm<span class="heading-dot">.</span> <em>skill and plugin manager</em></h1>
-    <p class="intro">A package manager for AI-agent <strong>skills</strong>. Install a skill once, and it lands wherever every coding agent on your machine looks for it. Teams <a href="#catalogs">publish their own catalog</a> so everyone works from the same set.</p>
+    <p class="intro">A package manager for AI-agent <strong>skills</strong>. Install a skill once and use it in the coding agents you choose. Teams <a href="#catalogs">publish their own catalog</a> so everyone works from the same set.</p>
     <div class="cta">
       <a class="btn primary" href="https://www.npmjs.com/package/@hiadamhere/spm">Get spm</a>
       <a class="btn" href="https://github.com/hiadamhere/spm"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#github" /></svg>GitHub</a>
@@ -71,7 +71,7 @@
     </div>
     <div class="install">
       <pre><code>npm install -g @hiadamhere/spm</code></pre>
-      <p class="note">No .NET required. Also via <strong>Homebrew</strong> (<code>brew install hiadamhere/spm/spm</code>), <strong>Scoop</strong> (<code>scoop install spm</code>), <strong>winget</strong> (<code>winget install hiadamhere.spm</code>), a <a href="https://github.com/hiadamhere/spm/releases/latest">standalone binary</a>, or the .NET tool <code>dotnet tool install -g spm</code>. Then run <code>spm --help</code>, or just <code>spm</code> for an interactive REPL.</p>
+      <p class="note">Native binaries run on Windows x64, Linux x64, and macOS on Intel or Apple silicon. Get them through <a href="https://github.com/hiadamhere/homebrew-spm#install">Homebrew</a>, <a href="https://github.com/hiadamhere/scoop-spm#install">Scoop</a>, winget (<code>winget install hiadamhere.spm</code>), or the <a href="https://github.com/hiadamhere/spm/releases/latest">release downloads</a>. With the .NET 10 SDK, install the <a href="https://www.nuget.org/packages/spm">NuGet tool</a> using <code>dotnet tool install -g spm</code>. Run <code>spm --help</code> for commands or <code>spm</code> for an interactive shell.</p>
     </div>
   </div>
 </header>
@@ -165,8 +165,7 @@ spm catalog add platform you/agent-skills --priority 10</code></pre>
 spm cleanup           # preview the fixes
 spm cleanup --apply   # perform them</code></pre>
     <p class="note"><code>doctor</code> reports skills whose files went missing, agents left without a copy, broken links,
-      layouts from older spm versions, and stale clones or leftovers. <code>cleanup</code> only touches what spm can prove
-      it owns: folders it removes go to a quarantine directory first, and anything untracked is reported and left alone.</p>
+      layouts from older spm versions, and stale clones or leftovers. <code>cleanup</code> quarantines stale catalog clones and staging folders, deletes spm's temporary clones, and leaves untracked folders in place.</p>
   </div>
 </section>
 
@@ -177,15 +176,15 @@ spm cleanup --apply   # perform them</code></pre>
     <p class="lead">An agent can find and install skills itself — no hand-wiring.</p>
     <pre class="install"><code>spm mcp serve</code></pre>
     <p class="note">Point any MCP client at it: spm exposes <code>search</code>, <code>list</code>, <code>info</code>, <code>install</code>,
-      <code>agents</code>, <code>doctor</code> and the <code>catalog_*</code> commands as tools. Read-only ones are annotated safe;
-      destructive ones such as <code>uninstall</code> and <code>cleanup</code> are flagged so agents ask first.</p>
+      <code>agents</code>, <code>doctor</code> and the <code>catalog_*</code> commands as tools. Tools such as <code>list</code> and <code>search</code> advertise read-only access;
+      destructive ones such as <code>uninstall</code> and <code>cleanup</code> carry hints the client can use when deciding whether to ask for confirmation.</p>
   </div>
 </section>
 
 </main>
 
 <footer class="site-footer wrap">
-  <p>spm — Skill and Plugin Manager · <a href="https://github.com/hiadamhere/spm">source &amp; docs</a> · MIT licensed · Part of <a href="https://hiadamhere.github.io/">Adam's tools &amp; side projects</a>.</p>
+  <p>spm — Skill and Plugin Manager · <a href="https://github.com/hiadamhere/spm#readme">Documentation</a> · <a href="https://github.com/hiadamhere/spm/releases">Release notes</a> · <a href="https://github.com/hiadamhere/spm/blob/main/LICENSE">MIT license</a> · Part of <a href="https://hiadamhere.github.io/">Adam's tools &amp; side projects</a>.</p>
 </footer>
 </body>
 </html>
